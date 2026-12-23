@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THANVIBIZ Food Delivery — 3 Apps Live Working Flow Demo (தமிழ்)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1117;
+      --surface: #171a23;
+      --surface-2: #1e222e;
+      --border: #2a2f3e;
+      --text: #f3f5f9;
+      --muted: #9aa3b5;
+      --primary: #e23744;
+      --primary-soft: rgba(226, 55, 68, 0.14);
+      --accent: #f59e0b;
+      --green: #10b981;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans Tamil', 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #1f1722 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-logo {
+      height: 44px;
+      width: auto;
+      background: #ffffff;
+      padding: 6px 12px;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .play-all-btn {
+      background: linear-gradient(135deg, var(--primary), #c81e2c);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(226, 55, 68, 0.35);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .play-all-btn:hover { transform: translateY(-1px); }
+    .play-all-btn.active {
+      background: linear-gradient(135deg, #10b981, #059669);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.35);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover {
+      color: var(--text);
+      border-color: #3e455b;
+    }
+    .tab-btn.active {
+      background: var(--primary-soft);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .tab-badge {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: var(--muted);
+    }
+    .tab-btn.active .tab-badge {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Main Grid */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: 370px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .demo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Phone Frame */
+    .player-col {
+      position: sticky;
+      top: 16px;
+    }
+    .phone-frame {
+      background: #08090d;
+      border: 3px solid #2c3142;
+      border-radius: 34px;
+      padding: 12px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .phone-notch {
+      width: 110px;
+      height: 16px;
+      background: #171a23;
+      border-radius: 999px;
+      margin: 0 auto 10px;
+    }
+    video {
+      width: 100%;
+      border-radius: 22px;
+      background: #000;
+      display: block;
+      aspect-ratio: 9 / 20;
+      object-fit: contain;
+    }
+    .live-caption {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .caption-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .caption-text {
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    /* Chapters Column */
+    .app-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+    }
+    .app-banner h2 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .app-banner p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .cred-pill {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: #d1fae5;
+    }
+
+    .chapters {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .chapter-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .chapter-card:hover {
+      border-color: #464e66;
+      background: var(--surface-2);
+    }
+    .chapter-card.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .chapter-time {
+      flex-shrink: 0;
+      font-family: 'Inter', monospace;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+    .chapter-card.active .chapter-time {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .chapter-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .chapter-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .chapter-card.active .chapter-desc {
+      color: #e6eaf2;
+    }
+
+    /* Workflow Strip */
+    .workflow-strip {
+      margin-top: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+    }
+    .workflow-strip h3 {
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .flow-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .flow-box strong {
+      display: block;
+      font-size: 0.92rem;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .flow-box span {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img src="logo.png" alt="THANVIBIZ Logo" class="brand-logo" onerror="this.style.display='none'" />
+        <div>
+          <h1>THANVIBIZ Food Delivery — Working Flow Demo (தமிழ்)</h1>
+          <p>Customer App, Delivery Partner App & Restaurant Partner App — நேரடி செயல்பாட்டு விளக்கம்</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="playAllBtn" class="play-all-btn" onclick="togglePlayAll()">
+          <span>▶</span> <span id="playAllLabel">Play All (3 Apps)</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-app="customer" onclick="selectApp('customer')">
+        <span>🛒 1. Customer App</span>
+        <span class="tab-badge">0:53</span>
+      </button>
+      <button class="tab-btn" data-app="delivery" onclick="selectApp('delivery')">
+        <span>🛵 2. Delivery Partner App</span>
+        <span class="tab-badge">0:45</span>
+      </button>
+      <button class="tab-btn" data-app="restaurant" onclick="selectApp('restaurant')">
+        <span>🍽️ 3. Restaurant Partner App</span>
+        <span class="tab-badge">0:44</span>
+      </button>
+    </div>
+
+    <div class="demo-grid">
+      <div class="player-col">
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <video id="videoPlayer" controls playsinline muted preload="auto">
+            <source src="recordings/customer_app.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <div class="live-caption">
+          <div class="caption-tag" id="captionTag">இப்போது இயங்கும் படி</div>
+          <div class="caption-text" id="captionText">THANVIBIZ Customer App — மொபைல் எண் மூலம் உள்நுழைவு</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="app-banner">
+          <h2 id="appTitle">1. Customer App (வாடிக்கையாளர் செயலி)</h2>
+          <p id="appSummary">வாடிக்கையாளர்கள் உணவகங்களைத் தேடி, உணவைத் தேர்ந்தெடுத்து, ஆன்லைன்/COD மூலம் ஆர்டர் செய்து நேரலையில் கண்காணிக்கும் முழுமையான செயல்முறை.</p>
+          <div class="cred-pill" id="appCred">🔑 Live API + OTP Login: +91 9876543210 (Auto-OTP Verification)</div>
+        </div>
+
+        <div class="chapters" id="chapterList"></div>
+      </div>
+    </div>
+
+    <section class="workflow-strip">
+      <h3>🔄 3 செயலிகளும் இணைந்து செயல்படும் விதம் (End-to-End Order Flow)</h3>
+      <div class="flow-steps">
+        <div class="flow-box">
+          <strong>1. Customer App → ஆர்டர் செய்தல்</strong>
+          <span>வாடிக்கையாளர் உணவகத்தைத் தேர்ந்தெடுத்து Cart-ல் சேர்த்து Checkout செய்கிறார்.</span>
+        </div>
+        <div class="flow-box">
+          <strong>2. Restaurant App → தயாரித்தல்</strong>
+          <span>உணவகம் புதிய ஆர்டரை Accept செய்து சமைத்து "Ready For Delivery" என மாற்றுகிறது.</span>
+        </div>
+        <div class="flow-box">
+          <strong>3. Delivery App → டெலிவரி செய்தல்</strong>
+          <span>டெலிவரி பார்ட்னர் ஆர்டரை Accept & Pick-up செய்து வாடிக்கையாளரிடம் சேர்க்கிறார்.</span>
+        </div>
+        <div class="flow-box">
+          <strong>4. Live Tracking → முடிந்தது</strong>
+          <span>வாடிக்கையாளர் 5 நிலைகளில் நேரலையாகப் பார்த்து ஆர்டரை மதிப்பீடு (Review) செய்கிறார்.</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const APPS = {
+      customer: {
+        title: "1. Customer App (வாடிக்கையாளர் செயலி)",
+        summary: "வாடிக்கையாளர்கள் உணவகங்களைத் தேடி, உணவைத் தேர்ந்தெடுத்து, Cart & Checkout மூலம் ஆர்டர் செய்து 5 நிலைகளில் நேரலையில் கண்காணிக்கும் முழுமையான செயல்முறை.",
+        cred: "🔑 Live API + OTP Login: +91 9876543210 (OTP உடனுக்குடன் சரிபார்க்கப்படும்)",
+        video: "recordings/customer_app.mp4",
+        chapters: [
+          {
+            t: 0,
+            title: "ஆப் துவக்கம் & மொபைல் எண் உள்நுழைவு",
+            desc: "THANVIBIZ Customer App திறந்தவுடன் உங்கள் 10-இலக்க மொபைல் எண்ணை (+91) உள்ளிட்டு 'Continue' அழுத்தினால் 4-இலக்க OTP அனுப்பப்படும்."
+          },
+          {
+            t: 12,
+            title: "OTP சரிபார்ப்பு (Auto-OTP Verification)",
+            desc: "SMS மூலம் வரும் 4-இலக்க OTP குறியீட்டை உள்ளிட்டு 'Verify & Continue' அழுத்தியவுடன் பாதுகாப்பாக உள்நுழையலாம்."
+          },
+          {
+            t: 17,
+            title: "முகப்புத் திரை, வகைகள் & உணவகங்கள்",
+            desc: "டெலிவரி முகவரி, Restaurant / Fast Food / Bakery / Fresh Juices வகைகள், சலுகைகள் (Offers) மற்றும் பிரபல உணவகங்களைப் பார்க்கலாம்."
+          },
+          {
+            t: 27,
+            title: "உணவக மெனு & உணவுத் தேர்வு",
+            desc: "உணவகத்தைத் தேர்ந்தெடுத்தால் Biryani, Chicken Starters, Indian Bread, Gravy போன்ற பிரிவுகளுடன் உணவுகள் மற்றும் டெலிவரி நேரம் காட்டப்படும்."
+          },
+          {
+            t: 35,
+            title: "கூடை (Cart) & Checkout",
+            desc: "தேர்ந்தெடுத்த உணவுகள், அளவு மாற்றம், கூப்பன் தள்ளுபடி மற்றும் Razorpay / Cash on Delivery மூலம் பணம் செலுத்தும் வசதி."
+          },
+          {
+            t: 41,
+            title: "ஆர்டர் நிலை & வரலாறு (My Orders)",
+            desc: "Order Placed, Accepted, Ready For Delivery, Picked Up, Delivered என 5 நிலைகளில் ஆர்டரை நேரலையில் கண்காணிக்கலாம்."
+          },
+          {
+            t: 47,
+            title: "வாடிக்கையாளர் சுயவிவரம் (Profile)",
+            desc: "பெயர், மின்னஞ்சல், சேமித்த டெலிவரி முகவரிகள் மற்றும் கணக்கு அமைப்புகளை இங்கே நிர்வகிக்கலாம்."
+          }
+        ]
+      },
+      delivery: {
+        title: "2. Delivery Partner App (டெலிவரி பார்ட்னர் செயலி)",
+        summary: "டெலிவரி பார்ட்னர்கள் புதிய ஆர்டர்களை ஏற்று, உணவகத்தில் பிக்அப் செய்து, வாடிக்கையாளரிடம் டெலிவரி செய்து வருமானத்தைக் கண்காணிக்கும் நவீன செயலி.",
+        cred: "🔑 Demo Login (Pre-filled): 9876543210 / 123456",
+        video: "recordings/delivery_app.mp4",
+        chapters: [
+          {
+            t: 0,
+            title: "டெலிவரி பார்ட்னர் உள்நுழைவு (Sign In)",
+            desc: "Pre-filled டெலிவரி பார்ட்னர் மொபைல் எண் (9876543210) மற்றும் கடவுச்சொல் கொண்டு ஒரே கிளிக்கில் உள்நுழையலாம்."
+          },
+          {
+            t: 9,
+            title: "புதிய ஆர்டர்கள் டாஷ்போர்டு (New Orders)",
+            desc: "புதிய டெலிவரி கோரிக்கைகள் (#ORD-1001) வாடிக்கையாளர் பெயர், தொகை (₹460) மற்றும் நேரத்துடன் உடனுக்குடன் தோன்றும்."
+          },
+          {
+            t: 14,
+            title: "ஆர்டர் விவரம் & முகவரி (Order Details)",
+            desc: "'View Details' அழுத்தினால் உணவகம், வாடிக்கையாளர் முகவரி, உணவுப் பட்டியல் மற்றும் கட்டண விவரங்களை முழுமையாகப் பார்க்கலாம்."
+          },
+          {
+            t: 22,
+            title: "ஏற்றுக்கொண்ட ஆர்டர்கள் (Accepted Tab)",
+            desc: "ஆர்டரை Accept செய்தவுடன் Accepted பிரிவுக்கு மாறும்; உணவகத்திற்குச் சென்று உணவைப் பெற்றுக்கொள்ளலாம்."
+          },
+          {
+            t: 28,
+            title: "பிக்அப் செய்த ஆர்டர்கள் (Picked-Up Tab)",
+            desc: "உணவகத்தில் இருந்து உணவைப் பெற்றவுடன் 'Picked-up' நிலைக்கு மாற்றி வாடிக்கையாளரின் முகவரிக்குச் செல்லலாம்."
+          },
+          {
+            t: 34,
+            title: "முடிந்த டெலிவரிகள் (Completed Tab)",
+            desc: "வாடிக்கையாளரிடம் உணவை வழங்கிய பிறகு 'Completed' பட்டியலில் அனைத்து முடிந்த டெலிவரிகளையும் பார்க்கலாம்."
+          },
+          {
+            t: 40,
+            title: "பார்ட்னர் சுயவிவரம் & அறிக்கை (Profile)",
+            desc: "டெலிவரி பார்ட்னர் சுயவிவரம், Online/Offline நிலை மற்றும் தினசரி அறிக்கையை (Download Report) பெறலாம்."
+          }
+        ]
+      },
+      restaurant: {
+        title: "3. Restaurant Partner App (உணவக பார்ட்னர் செயலி)",
+        summary: "உணவக உரிமையாளர்கள் நேரடி ஆர்டர்கள், உணவுப் பட்டியல், விலைகள், தள்ளுபடி சலுகைகள் மற்றும் விற்பனை அறிக்கைகளை நிர்வகிக்கும் முழுமையான டாஷ்போர்டு.",
+        cred: "🔑 Demo Login (Pre-filled): vendor_demo / 123456",
+        video: "recordings/restaurant_app.mp4",
+        chapters: [
+          {
+            t: 0,
+            title: "உணவக பார்ட்னர் உள்நுழைவு (Sign In)",
+            desc: "Pre-filled உணவக பயனர் பெயர் (vendor_demo) மற்றும் கடவுச்சொல் கொண்டு Store Management டாஷ்போர்டுக்குள் நுழையலாம்."
+          },
+          {
+            t: 9,
+            title: "உணவக நிர்வாக டாஷ்போர்டு (Home Grid)",
+            desc: "Orders, Food Items, Sales, Completed Orders, Category, Offers மற்றும் Reports ஆகிய அனைத்தும் ஒரே நவீன முகப்பில் இருக்கும்."
+          },
+          {
+            t: 14,
+            title: "நேரடி ஆர்டர்கள் (Active Orders)",
+            desc: "வாடிக்கையாளர்களிடம் இருந்து வரும் புதிய ஆர்டர்களை (#ORD-5001) உடனுக்குடன் பார்த்து Accept / Ready For Delivery என மாற்றலாம்."
+          },
+          {
+            t: 23,
+            title: "உணவுப் பட்டியல் & விலை (Food Items)",
+            desc: "உணவகத்தில் உள்ள அனைத்து உணவு வகைகள், விலைகள் மற்றும் இருப்பு நிலையை எளிதாகப் பார்த்து நிர்வகிக்கலாம்."
+          },
+          {
+            t: 29,
+            title: "விற்பனை & வருவாய் பகுப்பாய்வு (Sales)",
+            desc: "தினசரி மற்றும் மாதாந்திர விற்பனை எண்ணிக்கை, மொத்த வருமானம் மற்றும் ஆர்டர் வளர்ச்சியைத் தெளிவாகப் பார்க்கலாம்."
+          },
+          {
+            t: 34,
+            title: "சலுகைகள் & தள்ளுபடிகள் (Offers)",
+            desc: "வாடிக்கையாளர்களை ஈர்க்க புதிய Promo Codes மற்றும் தள்ளுபடி சலுகைகளை (Discounts) உருவாக்கி நிர்வகிக்கலாம்."
+          },
+          {
+            t: 39,
+            title: "உணவக சுயவிவரம் & அறிவிப்புகள் (Profile)",
+            desc: "உணவகத்தின் விவரங்கள், அறிவிப்புகள் மற்றும் உதவிப் பக்கத்தை மேலே உள்ள ஐகான்கள் மூலம் எளிதாகப் பார்க்கலாம்."
+          }
+        ]
+      }
+    };
+
+    const APP_ORDER = ["customer", "delivery", "restaurant"];
+    let currentApp = "customer";
+    let playAll = false;
+
+    const videoEl = document.getElementById("videoPlayer");
+    const chapterListEl = document.getElementById("chapterList");
+    const captionTagEl = document.getElementById("captionTag");
+    const captionTextEl = document.getElementById("captionText");
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s.toString().padStart(2, "0")}`;
+    }
+
+    function renderChapters() {
+      const app = APPS[currentApp];
+      chapterListEl.innerHTML = app.chapters
+        .map(
+          (ch, idx) => `
+          <div class="chapter-card ${idx === 0 ? "active" : ""}" data-idx="${idx}" onclick="jumpTo(${ch.t}, ${idx})">
+            <span class="chapter-time">${formatTime(ch.t)}</span>
+            <div>
+              <div class="chapter-title">${idx + 1}. ${ch.title}</div>
+              <div class="chapter-desc">${ch.desc}</div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function selectApp(key, autoPlay = false) {
+      currentApp = key;
+      const app = APPS[key];
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.app === key);
+      });
+
+      document.getElementById("appTitle").textContent = app.title;
+      document.getElementById("appSummary").textContent = app.summary;
+      document.getElementById("appCred").textContent = app.cred;
+
+      videoEl.src = app.video;
+      videoEl.load();
+      renderChapters();
+      updateActiveChapter(0);
+
+      if (autoPlay) {
+        videoEl.play().catch(() => {});
+      }
+    }
+
+    function jumpTo(seconds, idx) {
+      videoEl.currentTime = seconds;
+      videoEl.play().catch(() => {});
+      updateActiveChapter(idx);
+    }
+
+    function updateActiveChapter(idx) {
+      const ch = APPS[currentApp].chapters[idx];
+      if (!ch) return;
+      document.querySelectorAll(".chapter-card").forEach((el, i) => {
+        el.classList.toggle("active", i === idx);
+      });
+      captionTagEl.textContent = `படி ${idx + 1} • ${formatTime(ch.t)}`;
+      captionTextEl.textContent = `${ch.title} — ${ch.desc}`;
+    }
+
+    videoEl.addEventListener("timeupdate", () => {
+      const chapters = APPS[currentApp].chapters;
+      const t = videoEl.currentTime;
+      let activeIdx = 0;
+      for (let i = 0; i < chapters.length; i++) {
+        if (t >= chapters[i].t) activeIdx = i;
+      }
+      updateActiveChapter(activeIdx);
+    });
+
+    videoEl.addEventListener("ended", () => {
+      if (!playAll) return;
+      const nextIdx = APP_ORDER.indexOf(currentApp) + 1;
+      if (nextIdx < APP_ORDER.length) {
+        selectApp(APP_ORDER[nextIdx], true);
+      } else {
+        playAll = false;
+        document.getElementById("playAllBtn").classList.remove("active");
+        document.getElementById("playAllLabel").textContent = "Play All (3 Apps)";
+      }
+    });
+
+    function togglePlayAll() {
+      playAll = !playAll;
+      const btn = document.getElementById("playAllBtn");
+      const label = document.getElementById("playAllLabel");
+      if (playAll) {
+        btn.classList.add("active");
+        label.textContent = "Playing All (Stop)";
+        selectApp("customer", true);
+      } else {
+        btn.classList.remove("active");
+        label.textContent = "Play All (3 Apps)";
+        videoEl.pause();
+      }
+    }
+
+    selectApp("customer", false);
+  </script>
+</body>
+</html>

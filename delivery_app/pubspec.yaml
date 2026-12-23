@@ -1,0 +1,49 @@
+name: chinnaas_deliveryboy
+description: Food App delivery partner application.
+
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+version: 1.1.0+2
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  get: ^4.7.3
+  http: ^1.7.0
+  get_storage: ^2.1.1
+  connectivity_plus: ^6.1.0
+  intl: ^0.20.3
+  floating_bottom_navigation_bar: ^1.5.2
+  map_launcher: ^7.0.0
+  geolocator: ^13.0.2
+  geocoding: ^5.1.0
+  firebase_core: ^5.3.0
+  firebase_messaging: ^17.2.0
+  flutter_local_notifications: ^22.3.3
+  url_launcher: ^6.3.1
+  cupertino_icons: ^2.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_launcher_icons: ^0.14.4
+  flutter_lints: ^6.0.0
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  remove_alpha_ios: true
+  image_path: "assets/image/app_icon_square.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/image/app_icon_foreground.png"
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/image/

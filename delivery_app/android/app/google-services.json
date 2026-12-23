@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "244473519683",
+    "project_id": "chinnasapp-deliver-boy",
+    "storage_bucket": "chinnasapp-deliver-boy.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:244473519683:android:423dcb4a786274a9a77ef6",
+        "android_client_info": {
+          "package_name": "com.chinnaas.delivery.chinnaas_deliveryboy"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "244473519683-1up1gc213j70t0cjg3c4342qqu8l1chq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBkTcZYT1BTFNN7sfCiPANk__FP3UfGEbA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "244473519683-1up1gc213j70t0cjg3c4342qqu8l1chq.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

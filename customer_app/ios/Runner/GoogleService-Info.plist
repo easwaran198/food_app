@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>752763588673-6jlhgi83jhpp7fqdho8h9qanmv2m4ihg.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.752763588673-6jlhgi83jhpp7fqdho8h9qanmv2m4ihg</string>
+	<key>ANDROID_CLIENT_ID</key>
+	<string>752763588673-1i773c0j4n5j70vebjvf015vjefl21qi.apps.googleusercontent.com</string>
+	<key>API_KEY</key>
+	<string>AIzaSyBoYPBVClggGlheEtvLJC_N7LBZv3V2GJE</string>
+	<key>GCM_SENDER_ID</key>
+	<string>752763588673</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.chinnaas.customer</string>
+	<key>PROJECT_ID</key>
+	<string>chinnasapp-eb0fc</string>
+	<key>STORAGE_BUCKET</key>
+	<string>chinnasapp-eb0fc.appspot.com</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:752763588673:ios:5173fac6f255571f6bb6c0</string>
+</dict>
+</plist>

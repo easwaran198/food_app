@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "647539458664",
+    "project_id": "chinnasapp-vendor",
+    "storage_bucket": "chinnasapp-vendor.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:647539458664:android:9af5de38a42dfd604971dd",
+        "android_client_info": {
+          "package_name": "com.chinnaas.restuarant.restuarant"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "647539458664-fau54erg10t9iq4g6f0p9k037eh3lpt7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDf4gtGaw_6Yq-6P9QeObCBsQQzaiJ3r1I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "647539458664-fau54erg10t9iq4g6f0p9k037eh3lpt7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
